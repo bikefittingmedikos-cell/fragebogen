@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Fragebogen vor dem Bikefitting</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday, freundlich und klar, für Laien
+   IDEA Startnummer und Streckenplan: der Fragebogen als Etappe mit fünf Checkpoints
+   PICTURE die Schrittleiste als Strecke mit Checkpoints auf einem Kobalt-Band, unten eine Mittellinie in Warngelb
+   COLOUR heller Grund, Kobaltblau #1a47d6 führend, Warngelb #d4f53c als Akzent, Signalorange #ff5a1f nur für Schmerzstärke
+   TYPE Barlow Condensed 700 (Trikot-Schrift) + Barlow
+   LAYOUT eine Spalte bis 680px, oben farbiges Band mit Titel und Strecke, unten feste Weiter-Leiste */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fa,#0b101b);--card:light-dark(#ffffff,#121a2b);--field:light-dark(#ffffff,#0e1524);--ink:light-dark(#111a2e,#e6ebf6);--muted:light-dark(#566079,#9ba6bf);--line:light-dark(#d6dcea,#28324a);--acc:light-dark(#1a47d6,#7c9bff);--acc-ink:light-dark(#ffffff,#0b1330);--soft:light-dark(#e8eeff,#17244d);--band:light-dark(#1a47d6,#132a73);--band2:light-dark(#1238b3,#0f2160);--viz:#d4f53c;--hot:light-dark(#ff5a1f,#ff8a5c);--bad:light-dark(#c0261d,#f08a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(16px,5vw,env(safe-area-inset-left,0px));padding-right:max(16px,5vw,env(safe-area-inset-right,0px))}
+@media(min-width:760px){.wrap{padding-left:16px;padding-right:16px}}
+.hero{background:linear-gradient(160deg,var(--band),var(--band2));color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 26px);position:relative;margin-bottom:26px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:5px;background:repeating-linear-gradient(90deg,var(--viz) 0 34px,transparent 34px 56px),var(--band2)}
+.hero .wrap{padding-bottom:22px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:600 .95rem Barlow,sans-serif;color:var(--viz);margin:0 0 6px}
+.kicker svg{width:22px;height:22px;flex:none}
+h1{font:700 clamp(2rem,7vw,2.8rem)/1.02 "Barlow Condensed",system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 10px}
+.lead{color:rgba(255,255,255,.86);margin:0;max-width:34em}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:22px 0 0;padding:0;list-style:none}
+.steps li{position:relative;display:flex;justify-content:center}
+.steps li+li::before{content:"";position:absolute;top:17px;right:50%;width:100%;height:3px;background:rgba(255,255,255,.28);border-radius:2px}
+.steps li:has(.done)+li::before,.steps li:has([aria-current])::before{background:var(--viz)}
+.steps button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;color:rgba(255,255,255,.75);font:600 .82rem Barlow,sans-serif;cursor:pointer;border-radius:8px}
+.steps i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:var(--band);font:700 1.05rem "Barlow Condensed",sans-serif;font-style:normal;color:#fff;transition:background .2s,transform .2s}
+.steps button.done i{background:#fff;border-color:#fff;color:var(--band2)}
+.steps button[aria-current=step]{color:#fff}
+.steps button[aria-current=step] i{background:var(--viz);border-color:var(--viz);color:#0b1330;transform:scale(1.12)}
+.steps button:focus-visible{outline:2px solid var(--viz);outline-offset:3px}
+@media(max-width:440px){.steps button:not([aria-current]) span{visibility:hidden}.steps span{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.steps i{transition:none}}
+section{display:flex;flex-direction:column;gap:16px;padding-bottom:120px}
+h2{font:700 1.85rem/1.1 "Barlow Condensed",system-ui,sans-serif;margin:4px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 2px rgba(17,26,46,.05)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.f{display:flex;flex-direction:column;gap:5px}
+.f.w{grid-column:1/-1}
+label,.q{font-weight:600;font-size:1rem}
+.q{font-size:1.05rem}
+.hint{color:var(--muted);font-size:.88rem;line-height:1.45;font-weight:400}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:48px;transition:border-color .15s}
+input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+textarea{min-height:88px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[aria-invalid=true]{border-color:var(--bad)}
+.unit{display:flex;border:1px solid var(--line);border-radius:10px;background:var(--field)}
+.unit input{border:0;background:none}
+.unit span{display:flex;align-items:center;padding-right:12px;color:var(--muted);white-space:nowrap;font-weight:500}
+.unit:focus-within{outline:2px solid var(--acc);outline-offset:2px}.unit input:focus-visible{outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;min-height:0}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--field);font-size:.95rem;font-weight:500;cursor:pointer}
+.chip:hover span{border-color:var(--acc)}
+.chip input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.chip input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer;min-height:0}
+.opt div{position:relative;border:1px solid var(--line);border-radius:12px;padding:12px 40px 12px 14px;background:var(--field);height:100%;cursor:pointer}
+.opt div::after{content:"";position:absolute;top:13px;right:12px;width:18px;height:18px;border-radius:50%;border:2px solid var(--line)}
+.opt:hover div{border-color:var(--acc)}
+.opt b{display:block;font-size:1rem;font-weight:600}
+.opt small{color:var(--muted);font-size:.88rem}
+.opt input:checked+div{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--soft)}
+.opt input:checked+div::after{border-color:var(--acc);background:var(--acc);box-shadow:inset 0 0 0 3px var(--soft)}
+.opt input:focus-visible+div{outline:2px solid var(--acc);outline-offset:2px}
+.pain{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--field);display:flex;flex-direction:column;gap:10px}
+.pain h3{margin:0;font:700 1.2rem "Barlow Condensed",sans-serif}
+.range{display:grid;grid-template-columns:minmax(0,1fr) 2.2em;gap:10px;align-items:center}
+.range input{padding:0;border:0;min-height:36px;accent-color:var(--hot);background:none}
+.range output{font:700 1.5rem "Barlow Condensed",sans-serif;text-align:right;color:var(--hot)}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem;margin-top:-6px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--acc)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+.bar .wrap{display:flex;gap:10px;align-items:center}
+.btn{font:600 1.02rem Barlow,sans-serif;border-radius:12px;padding:11px 20px;min-height:50px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:8px;transition:background .15s,transform .1s}
+.btn:hover{border-color:var(--acc)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pri:hover{background:color-mix(in srgb,var(--acc) 86%,#000)}
+.btn.grow{flex:1}
+.err{color:var(--bad);font-size:.92rem;font-weight:600;margin:0}
+.sum{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:0;font-size:.95rem}
+.sum dt{color:var(--muted);font-weight:500}
+.sum dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:420px){.sum{grid-template-columns:minmax(0,1fr);gap:0}.sum dd{margin-bottom:8px}}
+.out{font:13px/1.45 ui-monospace,Menlo,monospace;min-height:160px;background:var(--bg)}
+.ok{background:var(--soft);border-color:color-mix(in srgb,var(--acc) 30%,transparent)}
+.bring{margin:0;padding-left:20px}
+.bring li::marker{color:var(--acc)}
+</style>
+</head>
+<body>
+<noscript><p style="padding:16px">Bitte öffnen Sie diese Datei in einem Browser (Chrome, Safari, Firefox oder Edge), damit der Fragebogen funktioniert.</p></noscript>
+
+
+<header class="hero"><div class="wrap">
+  <p class="kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4"/><path d="M4 4h14l-3 4.5 3 4.5H4"/></svg>Ihre Vorbereitung</p>
+  <h1>Fragebogen vor Ihrem Bikefitting</h1>
+  <p class="lead">Dauert etwa 5 Minuten. Was Sie nicht wissen, lassen Sie einfach leer, das klären wir beim Termin.</p>
+  <ol class="steps" id="steps"></ol>
+</div></header>
+
+
+<main class="wrap">
+<form id="form" novalidate autocomplete="on">
+
+<section data-step="0">
+  <h2>Über Sie</h2>
+  <div class="card"><div class="grid">
+    <div class="f w"><label for="art">Art des Termins *</label><select id="art" name="art"><option value="">– bitte wählen –</option><option value="erst">Erster Termin</option><option value="folge">Folge Termin</option><option value="neu">Neuer Termin</option></select><span class="hint">Erster Termin: Sie waren noch nie bei uns. Folge Termin: Nachkontrolle zu Ihrem letzten Fitting. Neuer Termin: Sie waren schon bei uns und kommen für ein neues Fitting, z. B. mit einem anderen Rad.</span></div>
+    <div class="f"><label for="vorname">Vorname *</label><input id="vorname" name="vorname" autocomplete="given-name" required></div>
+    <div class="f"><label for="nachname">Nachname *</label><input id="nachname" name="nachname" autocomplete="family-name" required></div>
+    <div class="f"><label for="geburtsdatum">Geburtsdatum *</label><input id="geburtsdatum" name="geburtsdatum" type="date" autocomplete="bday"></div>
+    <div class="f"><label for="geschlecht">Geschlecht *</label><select id="geschlecht" name="geschlecht"><option value="">– bitte wählen –</option><option>weiblich</option><option>männlich</option><option>divers</option></select></div>
+    <div class="f"><label for="telefon">Telefon *</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel"></div>
+    <div class="f"><label for="email">E-Mail *</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email"></div>
+  </div></div>
+  <div class="card"><div class="grid">
+    <div class="f"><label for="koerpergroesse">Körpergröße *</label><div class="unit"><input id="koerpergroesse" name="koerpergroesse" inputmode="decimal" placeholder="z. B. 178"><span>cm</span></div></div>
+    <div class="f"><label for="gewicht">Gewicht *</label><div class="unit"><input id="gewicht" name="gewicht" inputmode="decimal" required><span>kg</span></div></div>
+    <div class="f"><label for="schuhgroesse">Schuhgröße *</label><div class="unit"><input id="schuhgroesse" name="schuhgroesse" inputmode="decimal" placeholder="z. B. 43"><span>EU</span></div></div>
+  </div>
+  <p class="err" id="err0" hidden>Bitte füllen Sie alle Felder mit * aus (E-Mail mit @).</p></div>
+</section>
+
+<section data-step="1" hidden>
+  <h2>Ihr Radfahren</h2>
+  <div class="card">
+    <span class="q">Was beschreibt Sie am besten?</span>
+    <div class="opts" id="profil"></div>
+  </div>
+  <div class="card"><div class="grid">
+    <div class="f"><label for="km_pro_woche">Wie viel fahren Sie pro Woche?</label><div class="unit"><input id="km_pro_woche" name="km_pro_woche" inputmode="decimal" placeholder="ungefähr"><span>km</span></div></div>
+    <div class="f"><label for="erfahrung_jahre">Seit wann fahren Sie regelmäßig?</label><div class="unit"><input id="erfahrung_jahre" name="erfahrung_jahre" inputmode="decimal" placeholder="ungefähr"><span>Jahre</span></div></div>
+  </div></div>
+  <div class="card">
+    <span class="q">Was wünschen Sie sich vom Bikefitting?</span>
+    <span class="hint">Mehrere Antworten möglich</span>
+    <div class="chips" id="ziele"></div>
+    <div class="f"><label for="ziele_text">Möchten Sie noch etwas ergänzen?</label><textarea id="ziele_text" name="ziele_text" placeholder="z. B. Ich fahre im Sommer einen 200-km-Radmarathon"></textarea></div>
+  </div>
+</section>
+
+<section data-step="2" hidden>
+  <h2>Beschwerden und Gesundheit</h2>
+  <div class="card">
+    <span class="q">Tut Ihnen beim oder nach dem Radfahren etwas weh oder schläft etwas ein?</span>
+    <span class="hint">Tippen Sie alle Stellen an, die betroffen sind.</span>
+    <div class="chips" id="regionen"></div>
+    <div id="painlist" style="display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+  <div class="card">
+    <div class="f"><label for="vorerkrankungen">Verletzungen, Operationen oder Einschränkungen</label><textarea id="vorerkrankungen" name="vorerkrankungen" placeholder="z. B. Kreuzband-OP links 2019, Bandscheibe, Hüftprobleme"></textarea><span class="hint">Alles, was Ihren Körper beim Radfahren betreffen könnte.</span></div>
+    <span class="q">Tragen Sie Einlagen?</span>
+    <div class="chips" id="einlagen"></div>
+  </div>
+</section>
+
+<section data-step="3" hidden>
+  <h2>Ihr Fahrrad</h2>
+  <p class="hint" style="margin:0">Es geht um das Rad, das Sie zum Termin mitbringen. Marke und Modell stehen meist auf dem Rahmen oder auf der Rechnung.</p>
+  <div class="card">
+    <span class="q">Was für ein Rad ist es?</span>
+    <div class="opts" id="radtyp"></div>
+  </div>
+  <div class="card"><div class="grid">
+    <div class="f"><label for="marke">Marke</label><input id="marke" name="marke" placeholder="z. B. Canyon, Trek, Cube" list="marken"><datalist id="marken"></datalist></div>
+    <div class="f"><label for="modell">Modell</label><input id="modell" name="modell" placeholder="z. B. Endurace CF 7"></div>
+    <div class="f"><label for="baujahr">Baujahr oder Kaufjahr</label><input id="baujahr" name="baujahr" inputmode="numeric" placeholder="z. B. 2022"></div>
+    <div class="f"><label for="rahmengroesse">Rahmengröße</label><input id="rahmengroesse" name="rahmengroesse" placeholder="z. B. M oder 56"><span class="hint">Steht auf der Rechnung oder als Aufkleber am Rahmen unter dem Sattel.</span></div>
+  </div></div>
+  <div class="card">
+    <span class="q">Wie ist das Hinterrad befestigt? *</span>
+    <span class="hint">Damit stellen wir den Rollentrainer schon vor Ihrem Termin passend ein.</span>
+    <span class="hint">Schnellspanner: dünne Stange durch die Nabe mit Klapphebel und Mutter auf der anderen Seite. Steckachse: dicke Achse (etwa fingerdick), die in Gabel oder Rahmen geschraubt wird, mit Hebel oder Inbus. Das Maß steht oft auf dem Achsende, z. B. „12x142“. Schnellspanner haben meist 130 mm (Rennrad) oder 135 mm (MTB, Trekking).</span>
+    <div class="grid">
+      <div class="f"><label for="achse_hinten_typ">Befestigung *</label><select id="achse_hinten_typ" name="achse_hinten_typ"><option value="">– bitte wählen –</option><option>Schnellspanner</option><option>Steckachse</option><option>weiß ich nicht</option></select></div>
+      <div class="f"><label for="achse_hinten_mass">Breite *</label><select id="achse_hinten_mass" name="achse_hinten_mass"><option value="">– bitte wählen –</option><option>130 mm</option><option>135 mm</option><option>12x135 mm</option><option>12x142 mm</option><option>12x148 mm (Boost)</option><option>12x157 mm</option><option>anderes</option><option>weiß ich nicht</option></select></div>
+    </div>
+    <p class="err" id="err3" hidden>Bitte geben Sie Befestigung und Breite des Hinterrads an. „Weiß ich nicht“ ist auch eine Antwort.</p>
+  </div>
+  <div class="card">
+    <span class="q">Welche Pedale haben Sie?</span>
+    <div class="opts" id="pedale"></div>
+    <div class="f" id="klickmarke" hidden><label for="pedalsystem_marke">Welches System? <span class="hint">(falls bekannt, steht meist auf dem Pedal)</span></label><select id="pedalsystem_marke" name="pedalsystem_marke"><option value="">weiß ich nicht</option><option>Shimano SPD-SL</option><option>Look Kéo</option><option>Time</option><option>Speedplay</option><option value="anderes">anderes</option></select></div>
+    <div class="f" id="mtbmarke" hidden><label for="pedalsystem_mtb">Welches System? <span class="hint">(falls bekannt, steht meist auf dem Pedal)</span></label><select id="pedalsystem_mtb" name="pedalsystem_mtb"><option value="">weiß ich nicht</option><option>Shimano SPD</option><option>Crankbrothers</option><option>Time ATAC</option><option>Look X-Track</option><option value="anderes">anderes</option></select></div>
+  </div>
+  <div class="card">
+    <span class="q">Wenn Sie mögen, noch etwas mehr</span>
+    <div class="grid">
+      <div class="f"><label for="sattelmodell">Sattel</label><input id="sattelmodell" name="sattelmodell" placeholder="Marke und Modell"></div>
+    </div>
+    <div class="f"><label for="rad_aenderungen">Haben Sie seit dem Kauf etwas verändert?</label><textarea id="rad_aenderungen" name="rad_aenderungen" placeholder="z. B. anderer Sattel, kürzerer Vorbau, Lenker höher gestellt"></textarea></div>
+  </div>
+</section>
+
+<section data-step="4" hidden>
+  <h2>Prüfen und absenden</h2>
+  <div class="card"><dl class="sum" id="summary"></dl></div>
+  <div class="card">
+    <label class="check"><input type="checkbox" id="einwilligung" name="einwilligung"><span>Ich willige ein, dass meine Angaben, auch die zu Beschwerden und Gesundheit, zur Vorbereitung und Durchführung meines Bikefittings gespeichert und verwendet werden. Ich kann die Einwilligung jederzeit widerrufen. *</span></label>
+    <p class="err" id="err" hidden></p>
+    <button class="btn pri" type="button" id="make">Antworten fertigstellen</button>
+  </div>
+  <p class="hint" id="sending" role="status" aria-live="polite" hidden style="margin:0;font-weight:600">Wird gesendet …</p>
+  <div class="card ok" id="sendbox" hidden>
+    <b style="font-size:1.05rem">Das automatische Senden hat leider nicht geklappt. Bitte schicken Sie uns Ihre Antworten auf diesem Weg.</b>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn pri" id="mail" href="#">Per E-Mail senden</a>
+      <button class="btn" type="button" id="copy">Text kopieren</button>
+    </div>
+    <p class="hint" id="mailhint" style="margin:0"></p>
+    <p class="hint" id="copyok" aria-live="polite" style="margin:0"></p>
+    <div class="f"><label for="out">Ihre Antworten als Text</label><textarea id="out" class="out" readonly></textarea><span class="hint">Falls der E-Mail-Knopf nichts öffnet: Text kopieren und per E-Mail an bikefitting.medikos@gmail.com schicken. Den Block am Ende bitte nicht verändern, damit wir alles direkt übernehmen können.</span></div>
+  </div>
+  <div class="card">
+    <span class="q">Bitte zum Termin mitbringen</span>
+    <ul class="bring"><li>Ihr Fahrrad, sauber und mit aufgepumpten Reifen</li><li>Radschuhe mit Cleats und gegebenenfalls Einlagen</li><li>Radhose und Trikot, in denen Sie normalerweise fahren</li><li>Ihre Pedale, falls sie gerade nicht am Rad montiert sind</li><li>ein Handtuch und etwas zu trinken</li></ul>
+  </div>
+</section>
+
+</form>
+<section id="thanks" hidden style="padding-bottom:40px">
+  <h2>Vielen Dank!</h2>
+  <div class="card ok" role="status">
+    <b style="font-size:1.05rem">Ihre Antworten sind bei uns angekommen.</b>
+    <span>Wir bereiten Ihren Termin damit vor. Sie müssen nichts weiter tun.</span>
+  </div>
+  <div class="card">
+    <span class="q">Bitte zum Termin mitbringen</span>
+    <ul class="bring"><li>Ihr Fahrrad, sauber und mit aufgepumpten Reifen</li><li>Radschuhe mit Cleats und gegebenenfalls Einlagen</li><li>Radhose und Trikot, in denen Sie normalerweise fahren</li><li>Ihre Pedale, falls sie gerade nicht am Rad montiert sind</li><li>ein Handtuch und etwas zu trinken</li></ul>
+    <p style="margin:0">Wir freuen uns auf Sie.<br><b>Tom und Julien</b></p>
+  </div>
+</section>
+</main>
+
+<div class="bar"><div class="wrap">
+  <button class="btn" type="button" id="prev">Zurück</button>
+  <button class="btn pri grow" type="button" id="next">Weiter</button>
+</div></div>
+
+<script>
+{
+// ===== Einstellungen: Empfänger der Antworten (E-Mail des Bikefitters) =====
+const EMPFAENGER = "bikefitting.medikos@gmail.com";
+// Termin-Kennung aus dem Link der Bestätigungsmail (…#t-<id>), damit die Antworten direkt dem Termin zugeordnet werden
+const ENDPOINT="https://docs.google.com/forms/d/e/1FAIpQLSehjHh8fg6quKUucSA5STpmqG2rwaKDiP6FzAV-N93JUD0tgw/formResponse";
+const TERMIN_ID=(()=>{ try{ let t=new URLSearchParams(location.search).get("t"); if(!t){ const m=/^#t-(.+)$/.exec(location.hash||""); t=m?m[1]:""; } return String(t||"").replace(/[^A-Za-z0-9_-]/g,"").slice(0,60); }catch(e){ return ""; } })();
+const STEPS=["Person","Radfahren","Beschwerden","Fahrrad","Absenden"];
+// Werte und Schlüssel passen 1:1 zur Bikefitting-App (KUNDE_F, RAD_F, TEILE, REGIONEN)
+const PROFIL=[["Hobby","Zum Spaß","ab und zu, Touren am Wochenende"],["Ambitioniert","Mit Ehrgeiz","regelmäßig, mit Trainingszielen"],["Rennfahrer","Wettkampf","Rennen, Zeitfahren, Triathlon"],["Pendler","Alltag","vor allem Arbeitsweg und Besorgungen"]];
+const ZIELE=["Bequemer sitzen","Schmerzen loswerden","Mehr Kraft aufs Pedal","Lange Strecken fahren","Neues Rad richtig einstellen","Beratung zur Rahmengröße vor dem Kauf"];
+const REGIONEN=["Knie vorne","Knie innen","Knie außen","Knie hinten","Hüfte","Unterer Rücken","Nacken","Schulter","Hände / Taubheit","Gesäß / Sitzbereich","Füße / Taubheit","Achillessehne","Sonstiges"];
+const RADTYP=[["rennrad","Rennrad","dünne Reifen, gebogener Lenker"],["gravel","Gravelbike","gebogener Lenker, breitere Reifen für Schotter"],["mtb","Mountainbike","breite Stollenreifen, gerader Lenker"],["zeitfahren","Zeitfahr- oder Triathlonrad","mit Auflieger für die Unterarme"],["trekking","Trekkingrad","mit Gepäckträger, Licht, Schutzblechen"],["city","Stadtrad","aufrecht sitzen, für den Alltag"]];
+const PEDALE=[["Flat","Normale Pedale","flach, Schuh rastet nicht ein"],["klick","Klickpedale, große Platte","Rennrad-Schuhe, Platte mit 3 Schrauben"],["mtb","Klickpedale, kleine Platte","MTB-Schuhe, Platte mit 2 Schrauben"],["","Weiß ich nicht",""]];
+const MARKEN=["BMC","Bianchi","Cannondale","Canyon","Cervélo","Colnago","Cube","Focus","Giant","Liv","Merida","Orbea","Pinarello","Ridley","Rose","Scott","Specialized","Stevens","Trek"];
+const START="[[BIKEFITTING-VORAB-1", END="]]";
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const num=v=>{ v=String(v??"").trim().replace(",","."); if(!v) return null; const n=Number(v); return isFinite(n)?n:null; };
+const form=$("#form");
+let step=0, pains={};
+
+const optHTML=(name,list)=>list.map(([v,b,s],i)=>`<label class="opt"><input type="radio" name="${name}" value="${esc(v)}" id="${name}_${i}"><div><b>${esc(b)}</b>${s?`<small>${esc(s)}</small>`:""}</div></label>`).join("");
+const chipHTML=(name,list,type)=>list.map((v,i)=>`<label class="chip"><input type="${type||"checkbox"}" name="${name}" value="${esc(v)}" id="${name}_${i}"><span>${esc(v)}</span></label>`).join("");
+$("#profil").innerHTML=optHTML("fahrerprofil",PROFIL);
+$("#radtyp").innerHTML=optHTML("radtyp",RADTYP);
+$("#pedale").innerHTML=optHTML("pedale",PEDALE);
+$("#ziele").innerHTML=chipHTML("ziele",ZIELE);
+$("#regionen").innerHTML=chipHTML("region",REGIONEN);
+$("#einlagen").innerHTML=chipHTML("einlagen",["Ja","Nein"],"radio");
+$("#marken").innerHTML=MARKEN.map(m=>`<option value="${esc(m)}">`).join("");
+$("#steps").innerHTML=STEPS.map((s,i)=>`<li><button type="button" data-go="${i}" aria-label="Schritt ${i+1}: ${esc(s)}"><i>${i+1}</i><span>${esc(s)}</span></button></li>`).join("");
+
+
+function renderPains(){
+  const sel=[...form.querySelectorAll('[name=region]:checked')].map(i=>i.value);
+  Object.keys(pains).forEach(k=>{ if(!sel.includes(k)) delete pains[k]; });
+  sel.forEach(r=>{ pains[r]=pains[r]||{seite:"",schmerz:3,beschreibung:""}; });
+  $("#painlist").innerHTML=sel.map((r,i)=>{ const p=pains[r]; return `<div class="pain" data-r="${esc(r)}"><h3>${esc(r)}</h3>
+    <div class="chips">${["links","rechts","beide"].map((s,j)=>`<label class="chip"><input type="radio" name="seite_${i}" value="${s}" data-pk="seite"${p.seite===s?" checked":""}><span>${s}</span></label>`).join("")}</div>
+    <div><label for="schmerz_${i}">Wie stark? 0 = gar nicht, 10 = kaum auszuhalten</label><div class="range"><input type="range" min="0" max="10" step="1" id="schmerz_${i}" data-pk="schmerz" value="${p.schmerz}"><output>${p.schmerz}</output></div><div class="scale"><span>0</span><span>5</span><span>10</span></div></div>
+    <div class="f"><label for="besch_${i}">Wann und wie?</label><input id="besch_${i}" data-pk="beschreibung" value="${esc(p.beschreibung)}" placeholder="z. B. nach 1 Stunde, am Berg, stechend"></div></div>`; }).join("");
+}
+$("#painlist").addEventListener("input",e=>{ const el=e.target, box=el.closest(".pain"); if(!box||!el.dataset.pk) return; const p=pains[box.dataset.r]; p[el.dataset.pk]=el.dataset.pk==="schmerz"?Number(el.value):el.value; if(el.type==="range") el.nextElementSibling.textContent=el.value; save(); });
+
+function val(n){ const el=form.elements[n]; if(!el) return ""; if(el instanceof RadioNodeList){ const c=[...el].find(x=>x.checked); return c?c.value:""; } return el.value.trim(); }
+function multi(n){ return [...form.querySelectorAll(`[name="${n}"]:checked`)].map(i=>i.value); }
+
+function collect(){
+  const ped=val("pedale"), zl=multi("ziele"), zt=val("ziele_text"), einl=val("einlagen"), vor=val("vorerkrankungen");
+  // Werte der App: Shimano SPD-SL, Shimano SPD, Look Kéo, Speedplay, Time, Flat, anderes
+  const sub=ped==="klick"?val("pedalsystem_marke"):ped==="mtb"?val("pedalsystem_mtb"):"";
+  const APP_PED={"Time ATAC":"Time","Crankbrothers":"anderes","Look X-Track":"anderes"};
+  const pedal=ped==="klick"||ped==="mtb"?(APP_PED[sub]||sub):ped;
+  const besch=Object.entries(pains).map(([r,p])=>({koerperregion:r,seite:p.seite||"",schmerz:num(p.schmerz),beschreibung:p.beschreibung||""}));
+  const art=val("art"), ART={erst:"Erstfitting",folge:"Nachkontrolle",neu:"Erstfitting"};
+  const ax=w=>{ const t=val("achse_"+w+"_typ"), m=val("achse_"+w+"_mass"); return [t,m&&m!=="weiß ich nicht"?m:(m?"Breite unbekannt":"")].filter(Boolean).join(" "); };
+  const anl=[];
+  if(zl.length||zt) anl.push("Wünsche: "+[zl.join(", "),zt].filter(Boolean).join(". "));
+  if(besch.length) anl.push("Beschwerden: "+besch.map(b=>`${b.koerperregion}${b.seite?" ("+b.seite+")":""} ${b.schmerz}/10${b.beschreibung?", "+b.beschreibung:""}`).join("; "));
+  if(val("rad_aenderungen")) anl.push("Änderungen am Rad seit Kauf: "+val("rad_aenderungen"));
+  if(ped==="klick"&&!sub) anl.push("Klickpedale mit großer Platte (Rennrad), System unbekannt");
+  if(ped==="mtb"&&!sub) anl.push("Klickpedale mit kleiner Platte (MTB), System unbekannt");
+  if(ped==="mtb"&&APP_PED[sub]==="anderes") anl.push("Pedalsystem: "+sub);
+  return {format:"bikefitting-vorab",version:1,id:formId(),ausgefuellt:new Date().toISOString(),
+    kunde:{vorname:val("vorname"),nachname:val("nachname"),geburtsdatum:val("geburtsdatum"),geschlecht:val("geschlecht"),telefon:val("telefon"),email:val("email"),
+      fahrerprofil:val("fahrerprofil"),km_pro_woche:num(val("km_pro_woche")),erfahrung_jahre:num(val("erfahrung_jahre")),
+      ziele:[zl.join(", "),zt].filter(Boolean).join(". "),
+      vorerkrankungen:[vor,einl==="Ja"?"Trägt Einlagen":einl==="Nein"?"Keine Einlagen":""].filter(Boolean).join(". ")},
+    koerper:{koerpergroesse:num(val("koerpergroesse")),gewicht:num(val("gewicht")),schuhgroesse:num(val("schuhgroesse"))},
+    fahrrad:{radtyp:val("radtyp"),marke:val("marke"),modell:val("modell"),baujahr:num(val("baujahr")),rahmengroesse:val("rahmengroesse"),pedalsystem:pedal,sattelmodell:val("sattelmodell"),achse_hinten:ax("hinten")},
+    termin:{art,datum:"",terminart:ART[art]||"Erstfitting",anlass:anl.join("\n"),termin_id:TERMIN_ID},
+    beschwerden:besch,
+    einwilligung:$("#einwilligung").checked};
+}
+let curId="";
+function formId(){ return curId; }
+function b64(s){ const b=new TextEncoder().encode(s); let bin=""; b.forEach(x=>bin+=String.fromCharCode(x)); return btoa(bin); }
+
+function summary(d){
+  const k=d.kunde, f=d.fahrrad, rt=(RADTYP.find(r=>r[0]===f.radtyp)||[,""])[1];
+  const rows=[["Termin",{erst:"Erster Termin",folge:"Folge Termin",neu:"Neuer Termin"}[d.termin.art]||""],["Name",`${k.vorname} ${k.nachname}`.trim()],["Geburtsdatum",k.geburtsdatum?k.geburtsdatum.split("-").reverse().join("."):""],["Kontakt",[k.telefon,k.email].filter(Boolean).join(", ")],
+    ["Körper",[d.koerper.koerpergroesse&&d.koerper.koerpergroesse+" cm",d.koerper.gewicht&&d.koerper.gewicht+" kg",d.koerper.schuhgroesse&&"Schuh "+d.koerper.schuhgroesse].filter(Boolean).join(", ")],
+    ["Radfahren",[k.fahrerprofil,k.km_pro_woche!=null&&k.km_pro_woche+" km/Woche",k.erfahrung_jahre!=null&&k.erfahrung_jahre+" Jahre"].filter(Boolean).join(", ")],
+    ["Wünsche",k.ziele],["Beschwerden",d.beschwerden.map(b=>`${b.koerperregion}${b.seite?" ("+b.seite+")":""} ${b.schmerz}/10${b.beschreibung?", "+b.beschreibung:""}`).join("; ")||"keine"],
+    ["Gesundheit",k.vorerkrankungen],["Fahrrad",[rt,f.marke,f.modell,f.baujahr,f.rahmengroesse&&"Größe "+f.rahmengroesse].filter(Boolean).join(" ")],
+    ["Teile",[f.pedalsystem&&"Pedale "+f.pedalsystem,f.sattelmodell&&"Sattel "+f.sattelmodell].filter(Boolean).join(", ")],
+    ["Hinterrad",f.achse_hinten]];
+  return rows;
+}
+function renderSummary(){ const rows=summary(collect()); $("#summary").innerHTML=rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${b?esc(b):'<span class="hint">–</span>'}</dd>`).join(""); }
+
+function show(n){
+  step=Math.max(0,Math.min(STEPS.length-1,n));
+  form.querySelectorAll("section").forEach(s=>s.hidden=Number(s.dataset.step)!==step);
+  $("#steps").querySelectorAll("button").forEach((b,i)=>{ b.toggleAttribute("aria-current",i===step); if(i===step) b.setAttribute("aria-current","step"); b.classList.toggle("done",i<step); });
+  $("#prev").style.visibility=step?"visible":"hidden";
+  $("#next").hidden=step===STEPS.length-1;
+  if(step===STEPS.length-1) renderSummary();
+  window.scrollTo(0,0); save();
+}
+function check3(){ const miss=["achse_hinten_typ","achse_hinten_mass"].find(n=>!val(n)); if(miss){ show(3); const el=$("#"+miss); el.focus(); el.setAttribute("aria-invalid","true"); $("#err3").hidden=false; } else $("#err3").hidden=true; return !miss; }
+function check0(){ const NUMF=["koerpergroesse","gewicht","schuhgroesse"];
+  const bad=n=>NUMF.includes(n)?num(val(n))==null:n==="email"?!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val(n)):!val(n);
+  const miss=["art","vorname","nachname","geburtsdatum","geschlecht","telefon","email","koerpergroesse","gewicht","schuhgroesse"].find(bad); if(miss){ show(0); const el=$("#"+miss); el.focus(); el.setAttribute("aria-invalid","true"); $("#err0").hidden=false; } else $("#err0").hidden=true; return !miss; }
+$("#next").addEventListener("click",()=>{ if(step===0&&!check0()) return; if(step===3&&!check3()) return; show(step+1); });
+$("#prev").addEventListener("click",()=>show(step-1));
+$("#steps").addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(b) show(Number(b.dataset.go)); });
+form.addEventListener("submit",e=>e.preventDefault());
+form.addEventListener("change",e=>{ if(e.target.name==="region") renderPains(); if(e.target.name==="pedale") { $("#klickmarke").hidden=val("pedale")!=="klick"; $("#mtbmarke").hidden=val("pedale")!=="mtb"; } if(e.target.removeAttribute) e.target.removeAttribute("aria-invalid"); save(); });
+form.addEventListener("input",()=>save());
+
+let sending=false, sent=false;
+function done(){
+  sent=true;
+  try{ localStorage.removeItem("bfv_draft"); }catch(e){}
+  form.hidden=true; $(".bar").hidden=true; $("#steps").hidden=true; $("#sending").hidden=true;
+  $("#thanks").hidden=false; window.scrollTo(0,0);
+}
+$("#make").addEventListener("click",async()=>{
+  const err=$("#err");
+  if(sending||sent) return;
+  if(!check0()||!check3()) return;
+  if(!$("#einwilligung").checked){ err.textContent="Bitte bestätigen Sie die Einwilligung, sonst dürfen wir Ihre Angaben nicht speichern."; err.hidden=false; return; }
+  err.hidden=true;
+  if(!curId) curId="vb"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  const d=collect(), rows=summary(d);
+  const name=`${d.kunde.vorname} ${d.kunde.nachname}`.trim();
+  const text=`Fragebogen Bikefitting: ${name}\n\n`+rows.filter(r=>r[1]).map(([a,b])=>`${a}: ${b}`).join("\n")+
+    `\n\nDaten für die App (bitte nicht verändern):\n${START}\n${b64(JSON.stringify(d)).replace(/(.{76})/g,"$1\n")}\n${END}\n`;
+  $("#out").value=text;
+  const subj=`Fragebogen Bikefitting: ${name}`;
+  $("#mail").href=`mailto:${encodeURIComponent(EMPFAENGER)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(text)}`;
+  $("#mailhint").textContent=`Öffnet Ihr E-Mail-Programm mit allen Antworten an ${EMPFAENGER}.`;
+  sending=true; const btn=$("#make"); btn.disabled=true; btn.textContent="Wird gesendet …"; $("#sending").hidden=false; $("#sendbox").hidden=true;
+  const body=new URLSearchParams();
+  body.set("entry.245792263",text); body.set("entry.1494080504",name); body.set("entry.1886622453",d.kunde.email); body.set("entry.1506898981",d.termin.termin_id||"");
+  const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),30000);
+  try{
+    await fetch(ENDPOINT,{method:"POST",mode:"no-cors",body,signal:ctl.signal,credentials:"omit"});
+    clearTimeout(to); done();
+  }catch(e){
+    clearTimeout(to); sending=false; btn.disabled=false; btn.textContent="Antworten erneut senden"; $("#sending").hidden=true;
+    $("#sendbox").hidden=false; $("#sendbox").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  sending=false;
+});
+$("#copy").addEventListener("click",async()=>{
+  const t=$("#out"); let ok=false;
+  try{ await navigator.clipboard.writeText(t.value); ok=true; }catch(e){ try{ t.select(); ok=document.execCommand("copy"); }catch(e2){} }
+  $("#copyok").textContent=ok?"Kopiert. Jetzt in eine E-Mail oder Nachricht an uns einfügen.":"Kopieren ging nicht automatisch. Bitte den Text unten markieren und kopieren.";
+  if(!ok){ t.focus(); t.select(); }
+});
+
+// Entwurf auf diesem Gerät merken
+function save(){ if(sent) return; try{ const o={step,pains,f:{}}; [...form.elements].forEach(el=>{ if(!el.name||el.id==="out") return; if(el.type==="checkbox"||el.type==="radio"){ if(el.checked) (o.f[el.name]=o.f[el.name]||[]).push(el.value); } else o.f[el.name]=el.value; }); localStorage.setItem("bfv_draft",JSON.stringify(o)); }catch(e){} }
+function load(){ try{ const o=JSON.parse(localStorage.getItem("bfv_draft")||"null"); if(!o) return 0; [...form.elements].forEach(el=>{ if(!el.name||!(el.name in o.f)) return; const v=o.f[el.name]; if(el.type==="checkbox"||el.type==="radio") el.checked=Array.isArray(v)&&v.includes(el.value); else el.value=v; }); pains=o.pains||{}; renderPains(); { $("#klickmarke").hidden=val("pedale")!=="klick"; $("#mtbmarke").hidden=val("pedale")!=="mtb"; } return o.step||0; }catch(e){ return 0; } }
+show(load());
+}
+</script>
+
+</body>
+</html>
