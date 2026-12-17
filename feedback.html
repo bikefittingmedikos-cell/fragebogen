@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Feedback zu Ihrem Bikefitting</title>
+<meta name="claude:search" content="Feedback-Fragebogen nach einem Bikefitting für Kundinnen und Kunden: fragt, wie sich die Beschwerden von vor dem Fitting entwickelt haben, ob neue Beschwerden aufgetreten sind, wie sich das Radfahren anfühlt und wie zufrieden sie mit Terminplanung und Sitzung waren. Fünf Schritte mit Schrittleiste auf einem kobaltblauen Band, gelbe Akzente, fürs Handy gebaut.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday, freundlich und klar, für Laien
+   IDEA Startnummer und Streckenplan: der Fragebogen als Etappe mit fünf Checkpoints
+   PICTURE die Schrittleiste als Strecke mit Checkpoints auf einem Kobalt-Band, unten eine Mittellinie in Warngelb
+   COLOUR heller Grund, Kobaltblau #1a47d6 führend, Warngelb #d4f53c als Akzent, Signalorange #ff5a1f nur für Schmerzstärke
+   TYPE Barlow Condensed 700 (Trikot-Schrift) + Barlow
+   LAYOUT eine Spalte bis 680px, oben farbiges Band mit Titel und Strecke, unten feste Weiter-Leiste */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fa,#0b101b);--card:light-dark(#ffffff,#121a2b);--field:light-dark(#ffffff,#0e1524);--ink:light-dark(#111a2e,#e6ebf6);--muted:light-dark(#566079,#9ba6bf);--line:light-dark(#d6dcea,#28324a);--acc:light-dark(#1a47d6,#7c9bff);--acc-ink:light-dark(#ffffff,#0b1330);--soft:light-dark(#e8eeff,#17244d);--band:light-dark(#1a47d6,#132a73);--band2:light-dark(#1238b3,#0f2160);--viz:#d4f53c;--hot:light-dark(#ff5a1f,#ff8a5c);--bad:light-dark(#c0261d,#f08a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(16px,5vw,env(safe-area-inset-left,0px));padding-right:max(16px,5vw,env(safe-area-inset-right,0px))}
+@media(min-width:760px){.wrap{padding-left:16px;padding-right:16px}}
+.hero{background:linear-gradient(160deg,var(--band),var(--band2));color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 26px);position:relative;margin-bottom:26px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:5px;background:repeating-linear-gradient(90deg,var(--viz) 0 34px,transparent 34px 56px),var(--band2)}
+.hero .wrap{padding-bottom:22px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:600 .95rem Barlow,sans-serif;color:var(--viz);margin:0 0 6px}
+.kicker svg{width:22px;height:22px;flex:none}
+h1{font:700 clamp(2rem,7vw,2.8rem)/1.02 "Barlow Condensed",system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 10px}
+.lead{color:rgba(255,255,255,.86);margin:0;max-width:34em}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:22px 0 0;padding:0;list-style:none}
+.steps li{position:relative;display:flex;justify-content:center}
+.steps li+li::before{content:"";position:absolute;top:17px;right:50%;width:100%;height:3px;background:rgba(255,255,255,.28);border-radius:2px}
+.steps li:has(.done)+li::before,.steps li:has([aria-current])::before{background:var(--viz)}
+.steps button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;color:rgba(255,255,255,.75);font:600 .82rem Barlow,sans-serif;cursor:pointer;border-radius:8px}
+.steps i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:var(--band);font:700 1.05rem "Barlow Condensed",sans-serif;font-style:normal;color:#fff;transition:background .2s,transform .2s}
+.steps button.done i{background:#fff;border-color:#fff;color:var(--band2)}
+.steps button[aria-current=step]{color:#fff}
+.steps button[aria-current=step] i{background:var(--viz);border-color:var(--viz);color:#0b1330;transform:scale(1.12)}
+.steps button:focus-visible{outline:2px solid var(--viz);outline-offset:3px}
+@media(max-width:440px){.steps button:not([aria-current]) span{visibility:hidden}.steps span{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.steps i{transition:none}}
+section{display:flex;flex-direction:column;gap:16px;padding-bottom:120px}
+h2{font:700 1.85rem/1.1 "Barlow Condensed",system-ui,sans-serif;margin:4px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 2px rgba(17,26,46,.05)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.f{display:flex;flex-direction:column;gap:5px}
+.f.w{grid-column:1/-1}
+label,.q{font-weight:600;font-size:1rem}
+.q{font-size:1.05rem}
+.hint{color:var(--muted);font-size:.88rem;line-height:1.45;font-weight:400}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:48px;transition:border-color .15s}
+input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+textarea{min-height:88px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[aria-invalid=true]{border-color:var(--bad)}
+.unit{display:flex;border:1px solid var(--line);border-radius:10px;background:var(--field)}
+.unit input{border:0;background:none}
+.unit span{display:flex;align-items:center;padding-right:12px;color:var(--muted);white-space:nowrap;font-weight:500}
+.unit:focus-within{outline:2px solid var(--acc);outline-offset:2px}.unit input:focus-visible{outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;min-height:0}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--field);font-size:.95rem;font-weight:500;cursor:pointer}
+.chip:hover span{border-color:var(--acc)}
+.chip input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.chip input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer;min-height:0}
+.opt div{position:relative;border:1px solid var(--line);border-radius:12px;padding:12px 40px 12px 14px;background:var(--field);height:100%;cursor:pointer}
+.opt div::after{content:"";position:absolute;top:13px;right:12px;width:18px;height:18px;border-radius:50%;border:2px solid var(--line)}
+.opt:hover div{border-color:var(--acc)}
+.opt b{display:block;font-size:1rem;font-weight:600}
+.opt small{color:var(--muted);font-size:.88rem}
+.opt input:checked+div{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--soft)}
+.opt input:checked+div::after{border-color:var(--acc);background:var(--acc);box-shadow:inset 0 0 0 3px var(--soft)}
+.opt input:focus-visible+div{outline:2px solid var(--acc);outline-offset:2px}
+.pain{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--field);display:flex;flex-direction:column;gap:10px}
+.pain h3{margin:0;font:700 1.2rem "Barlow Condensed",sans-serif}
+.range{display:grid;grid-template-columns:minmax(0,1fr) 2.2em;gap:10px;align-items:center}
+.range input{padding:0;border:0;min-height:36px;accent-color:var(--hot);background:none}
+.range output{font:700 1.5rem "Barlow Condensed",sans-serif;text-align:right;color:var(--hot)}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem;margin-top:-6px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--acc)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+.bar .wrap{display:flex;gap:10px;align-items:center}
+.btn{font:600 1.02rem Barlow,sans-serif;border-radius:12px;padding:11px 20px;min-height:50px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:8px;transition:background .15s,transform .1s}
+.btn:hover{border-color:var(--acc)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.pri:hover{background:color-mix(in srgb,var(--acc) 86%,#000)}
+.btn.grow{flex:1}
+.err{color:var(--bad);font-size:.92rem;font-weight:600;margin:0}
+.sum{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:0;font-size:.95rem}
+.sum dt{color:var(--muted);font-weight:500}
+.sum dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:420px){.sum{grid-template-columns:minmax(0,1fr);gap:0}.sum dd{margin-bottom:8px}}
+.out{font:13px/1.45 ui-monospace,Menlo,monospace;min-height:160px;background:var(--bg)}
+.ok{background:var(--soft);border-color:color-mix(in srgb,var(--acc) 30%,transparent)}
+.bring{margin:0;padding-left:20px}
+.bring li::marker{color:var(--acc)}
+.demobtn{display:block;margin-top:6px;border:1px solid var(--acc);background:none;color:var(--acc);font:600 .88rem Barlow,sans-serif;border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.demo{margin:0 0 14px;padding:8px 12px;border-radius:10px;background:var(--soft);color:var(--ink);font-size:.88rem;font-weight:500}
+.bcard h3{margin:0;font:700 1.35rem "Barlow Condensed",sans-serif}.bcard h3 small{font:500 .95rem Barlow,sans-serif;color:var(--muted)}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.vorher{font:700 .9rem Barlow,sans-serif;color:var(--hot);background:color-mix(in srgb,var(--hot) 12%,transparent);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.opts.sm{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.opts.sm .opt div{padding:10px 36px 10px 12px}
+.rates{display:flex;flex-direction:column;gap:12px}
+.rate{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+@media(min-width:560px){.rate{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+.rate>span{font-weight:500}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--field)}
+.seg label{position:relative;flex:1}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer;min-height:0}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:52px;padding:6px 12px;font-weight:600;font-size:.95rem;border-left:1px solid var(--line);cursor:pointer}
+.seg label:first-child span{border-left:0}
+.seg input:checked+span{background:var(--acc);color:var(--acc-ink)}
+.seg input:focus-visible+span{outline:2px solid var(--acc);outline-offset:-2px}
+</style>
+</head>
+<body>
+<noscript><p style="padding:16px">Bitte öffnen Sie diese Seite in einem Browser (Chrome, Safari, Firefox oder Edge), damit der Fragebogen funktioniert.</p></noscript>
+
+<header class="hero"><div class="wrap">
+  <p class="kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4"/><path d="M4 4h14l-3 4.5 3 4.5H4"/></svg>Nach Ihrem Bikefitting</p>
+  <h1 id="title">Wie fährt es sich?</h1>
+  <p class="lead" id="lead">Dauert etwa 3 Minuten. Ihre Antworten helfen uns, Ihre Position nachzujustieren und unser Fitting besser zu machen.</p>
+  <ol class="steps" id="steps"></ol>
+</div></header>
+
+<main class="wrap">
+<p class="demo" id="demo" hidden>Vorschau mit Beispieldaten (Max Mustermann, Fitting am 15.12.2026). Es wird nichts gesendet.</p>
+<form id="form" novalidate autocomplete="off">
+
+<section data-step="0">
+  <h2>Ihre Beschwerden von damals</h2>
+  <p class="hint" style="margin:0" id="bIntro"></p>
+  <div id="blist" style="display:flex;flex-direction:column;gap:16px"></div>
+</section>
+
+<section data-step="1" hidden>
+  <h2>Neue Beschwerden?</h2>
+  <div class="card">
+    <span class="q">Ist seit dem Fitting etwas Neues aufgetreten, das beim oder nach dem Radfahren weh tut oder einschläft?</span>
+    <div class="chips" id="neuJa"></div>
+    <div id="neuBox" hidden style="display:flex;flex-direction:column;gap:12px">
+      <span class="hint">Tippen Sie alle Stellen an, die betroffen sind.</span>
+      <div class="chips" id="regionen"></div>
+      <div id="painlist" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+    <p class="err" id="err1" hidden>Bitte wählen Sie Ja oder Nein.</p>
+  </div>
+</section>
+
+<section data-step="2" hidden>
+  <h2>Ihr Gefühl auf dem Rad</h2>
+  <div class="card">
+    <span class="q">Wie fühlen Sie sich insgesamt auf dem Rad im Vergleich zu vor dem Fitting? *</span>
+    <div class="opts" id="gesamt"></div>
+    <p class="err" id="err2" hidden>Bitte wählen Sie eine Antwort.</p>
+  </div>
+  <div class="card">
+    <span class="q">Wie empfinden Sie diese Punkte?</span>
+    <div id="gefuehl" class="rates"></div>
+  </div>
+  <div class="card"><div class="grid">
+    <div class="f"><label for="ausfahrten">Wie oft sind Sie seit dem Fitting gefahren?</label><select id="ausfahrten" name="ausfahrten"><option value="">– bitte wählen –</option><option>noch gar nicht</option><option>1 bis 3 Mal</option><option>4 bis 10 Mal</option><option>mehr als 10 Mal</option></select></div>
+    <div class="f"><label for="laengste">Längste Fahrt seitdem</label><div class="unit"><input id="laengste" name="laengste" inputmode="decimal" placeholder="ungefähr"><span>Stunden</span></div></div>
+  </div>
+    <span class="q">Haben Sie selbst etwas am Rad verändert?</span>
+    <div class="chips" id="selbst"></div>
+    <div class="f" id="selbstBox" hidden><label for="selbst_text">Was haben Sie verändert?</label><input id="selbst_text" name="selbst_text" placeholder="z. B. Sattel etwas tiefer, neue Schuhe"></div>
+    <div class="f"><label for="gefuehl_text">Möchten Sie uns noch etwas zum Fahrgefühl sagen?</label><textarea id="gefuehl_text" name="gefuehl_text" placeholder="z. B. Am Berg fühle ich mich viel kräftiger, nach 3 Stunden drückt der Sattel noch"></textarea></div>
+  </div>
+</section>
+
+<section data-step="3" hidden>
+  <h2>Ihr Fitting bei uns</h2>
+  <div class="card">
+    <span class="q">Wie zufrieden waren Sie?</span>
+    <span class="hint">1 = gar nicht, 5 = sehr zufrieden</span>
+    <div id="fitting" class="rates"></div>
+  </div>
+  <div class="card">
+    <span class="q">Würden Sie uns weiterempfehlen?</span>
+    <div class="chips" id="empfehlen"></div>
+    <div class="f"><label for="fitting_gut">Was hat Ihnen besonders gefallen?</label><textarea id="fitting_gut" name="fitting_gut"></textarea></div>
+    <div class="f"><label for="fitting_besser">Was können wir besser machen?</label><textarea id="fitting_besser" name="fitting_besser"></textarea></div>
+  </div>
+  <div class="card">
+    <span class="q">Möchten Sie einen Kontrolltermin?</span>
+    <div class="opts" id="kontrolle"></div>
+  </div>
+</section>
+
+<section data-step="4" hidden>
+  <h2>Prüfen und absenden</h2>
+  <div class="card"><dl class="sum" id="summary"></dl></div>
+  <div class="card">
+    <label class="check"><input type="checkbox" id="einwilligung" name="einwilligung"><span>Ich willige ein, dass meine Angaben, auch die zu Beschwerden und Gesundheit, zur Nachbetreuung meines Bikefittings gespeichert und verwendet werden. Ich kann die Einwilligung jederzeit widerrufen. *</span></label>
+    <p class="err" id="err" hidden></p>
+    <button class="btn pri" type="button" id="make">Feedback absenden</button>
+  </div>
+  <p class="hint" id="sending" role="status" aria-live="polite" hidden style="margin:0;font-weight:600">Wird gesendet …</p>
+  <div class="card ok" id="sendbox" hidden>
+    <b style="font-size:1.05rem" id="sendtitle">Das automatische Senden hat leider nicht geklappt. Bitte schicken Sie uns Ihre Antworten auf diesem Weg.</b>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn pri" id="mail" href="#">Per E-Mail senden</a><button class="btn" type="button" id="copy">Text kopieren</button></div>
+    <p class="hint" id="copyok" aria-live="polite" style="margin:0"></p>
+    <div class="f"><label for="out">Ihre Antworten als Text</label><textarea id="out" class="out" readonly></textarea><span class="hint">Falls der E-Mail-Knopf nichts öffnet: Text kopieren und per E-Mail an bikefitting.medikos@gmail.com schicken.</span></div>
+  </div>
+</section>
+</form>
+
+<section id="thanks" hidden style="padding-bottom:40px">
+  <h2>Vielen Dank!</h2>
+  <div class="card ok" role="status"><b style="font-size:1.05rem">Ihr Feedback ist bei uns angekommen.</b><span id="thanksText">Wir schauen uns Ihre Antworten in Ruhe an und melden uns, falls wir etwas nachjustieren sollten.</span></div>
+  <div class="card"><p style="margin:0">Gute Fahrt und viele Grüße<br><b>Tom und Julien</b></p></div>
+</section>
+</main>
+
+<div class="bar"><div class="wrap">
+  <button class="btn" type="button" id="prev">Zurück</button>
+  <button class="btn pri grow" type="button" id="next">Weiter</button>
+</div></div>
+
+<script>
+{
+// Antworten gehen wie beim Vorab-Fragebogen an das Postfach von Bikefitting Medikos.
+// Personalisierung: Link aus der Feedback-Mail …/feedback.html?t=<termin_id>#d=<base64url JSON {v:Vorname, n:Nachname, d:Fittingdatum, k:geplanter Kontrolltermin, b:[{r,s,p,x}]}>
+// Der Teil nach # wird nicht an den Server übertragen; er bleibt im Browser.
+const EMPFAENGER="bikefitting.medikos@gmail.com";
+// Gleicher unsichtbarer Eingang wie der Vorab-Fragebogen (Google Formular "Fragebogen Eingang"); das Apps Script erkennt den Feedback-Block
+const ENDPOINT="https://docs.google.com/forms/d/e/1FAIpQLSehjHh8fg6quKUucSA5STpmqG2rwaKDiP6FzAV-N93JUD0tgw/formResponse";
+const START="[[BIKEFITTING-FEEDBACK-1", END="]]";
+const STEPS=["Beschwerden","Neu","Fahrgefühl","Fitting","Absenden"];
+const REGIONEN=["Knie vorne","Knie innen","Knie außen","Knie hinten","Hüfte","Unterer Rücken","Nacken","Schulter","Hände / Taubheit","Gesäß / Sitzbereich","Füße / Taubheit","Achillessehne","Sonstiges"];
+const VERLAUF=[["weg","Ganz weg","keine Beschwerden mehr"],["besser","Deutlich besser",""],["etwas","Etwas besser",""],["gleich","Unverändert",""],["schlechter","Schlechter",""]];
+const GESAMT=[["viel_besser","Viel besser",""],["besser","Etwas besser",""],["gleich","Gleich",""],["schlechter","Schlechter",""],["ungewohnt","Noch ungewohnt","ich gewöhne mich noch"]];
+const GEFUEHL=[["sitz","Sitzen auf dem Sattel"],["haende","Hände und Lenker"],["ruecken","Rücken und Nacken"],["kraft","Kraft beim Treten"],["sicher","Sicherheit beim Fahren"]];
+const GEFUEHL_SKALA=["schlechter","gleich","besser"];
+const FITTING=[["planung","Terminplanung und Erreichbarkeit"],["ablauf","Ablauf und Dauer der Sitzung"],["erklaerung","Erklärungen während des Fittings"],["zusammenfassung","Zusammenfassung per Mail"],["gesamt","Insgesamt"]];
+const DEMO={v:"Max",n:"Mustermann",d:"2026-12-15",k:"2027-01-26",b:[{r:"Hände / Taubheit",s:"beide",p:5,x:"Taubheit nach 60 min"},{r:"Unterer Rücken",s:"",p:3,x:"nach langen Ausfahrten"}]};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const num=v=>{ v=String(v??"").trim().replace(",","."); if(!v) return null; const n=Number(v); return isFinite(n)?n:null; };
+const dDE=s=>{ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||""); return m?`${m[3]}.${m[2]}.${m[1]}`:""; };
+const TERMIN_ID=(()=>{ try{ return String(new URLSearchParams(location.search).get("t")||"").replace(/[^A-Za-z0-9_-]/g,"").slice(0,60); }catch(e){ return ""; } })();
+const K=(()=>{ try{ const m=/[#&]d=([A-Za-z0-9_-]+)/.exec(location.hash||""); if(!m) return null; const s=m[1].replace(/-/g,"+").replace(/_/g,"/"); const bin=atob(s+"===".slice((s.length+3)%4)); const j=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))); return j&&typeof j==="object"?j:null; }catch(e){ return null; } })();
+const VORSCHAU=!K&&!TERMIN_ID;
+const D=K||(VORSCHAU?DEMO:{b:[]});
+const ALT=(Array.isArray(D.b)?D.b:[]).slice(0,8).map(x=>({r:String(x.r||"Beschwerde").slice(0,60),s:String(x.s||"").slice(0,10),p:num(x.p),x:String(x.x||"").slice(0,140)}));
+const form=$("#form");
+let step=0, alt=ALT.map(()=>({verlauf:"",schmerz:null,text:""})), pains={};
+
+$("#demo").hidden=!VORSCHAU;
+if(D.v) $("#title").textContent=`Wie fährt es sich, ${String(D.v).slice(0,40)}?`;
+$("#lead").textContent=(D.d?`Am ${dDE(D.d)} haben wir Ihr Rad gemeinsam auf Sie eingestellt.`:"Vor ein paar Wochen haben wir Ihr Rad gemeinsam auf Sie eingestellt.")+" Jetzt möchten wir wissen, wie es Ihnen damit geht: "+(ALT.length?"Sind Ihre Beschwerden von damals besser geworden? ":"")+"Wie fühlen Sie sich auf dem Rad, und wie fanden Sie den Termin bei uns? Mit Ihren Antworten können wir, falls nötig, gezielt nachjustieren. Das dauert etwa 3 Minuten.";
+// Kontrolltermin schon geplant (k = Datum): Frage danach entfällt
+let KT=/^\d{4}-\d{2}-\d{2}$/.test(D.k||"")?D.k:"";
+const KCARD=$("#kontrolle").closest(".card");
+function renderKontrolle(){ KCARD.innerHTML=KT?`<span class="q">Ihr Kontrolltermin</span><span>Ihr Kontrolltermin am <b>${esc(dDE(KT))}</b> ist schon eingeplant. Dort schauen wir uns Ihre Antworten gemeinsam an.</span>`
+  :`<span class="q">Möchten Sie einen Kontrolltermin?</span><div class="opts" id="kontrolle">${optHTML("kontrolle",[["ja","Ja, bitte melden Sie sich","wir schlagen Ihnen einen Termin vor"],["nein","Nein, im Moment passt alles",""]])}</div>`; }
+
+const optHTML=(name,list)=>list.map(([v,b,s],i)=>`<label class="opt"><input type="radio" name="${name}" value="${esc(v)}" id="${name}_${i}"><div><b>${esc(b)}</b>${s?`<small>${esc(s)}</small>`:""}</div></label>`).join("");
+const chipHTML=(name,list,type)=>list.map((v,i)=>`<label class="chip"><input type="${type||"checkbox"}" name="${name}" value="${esc(v)}" id="${name}_${i}"><span>${esc(v)}</span></label>`).join("");
+const rateHTML=(pre,list,skala)=>list.map(([k,l])=>`<div class="rate"><span>${esc(l)}</span><div class="seg" role="radiogroup" aria-label="${esc(l)}">${skala.map((s,i)=>`<label><input type="radio" name="${pre}_${k}" value="${esc(s)}"><span>${esc(s)}</span></label>`).join("")}</div></div>`).join("");
+$("#steps").innerHTML=STEPS.map((s,i)=>`<li><button type="button" data-go="${i}" aria-label="Schritt ${i+1}: ${esc(s)}"><i>${i+1}</i><span>${esc(s)}</span></button></li>`).join("");
+$("#neuJa").innerHTML=chipHTML("neu",["Nein","Ja"],"radio");
+$("#regionen").innerHTML=chipHTML("region",REGIONEN);
+$("#gesamt").innerHTML=optHTML("gesamt",GESAMT);
+$("#gefuehl").innerHTML=rateHTML("g",GEFUEHL,GEFUEHL_SKALA);
+$("#fitting").innerHTML=rateHTML("f",FITTING,["1","2","3","4","5"]);
+$("#selbst").innerHTML=chipHTML("selbst",["Nein","Ja"],"radio");
+$("#empfehlen").innerHTML=chipHTML("empfehlen",["Ja","Vielleicht","Nein"],"radio");
+renderKontrolle();
+if(VORSCHAU){ $("#demo").insertAdjacentHTML("beforeend",` <button type="button" class="demobtn" id="ktToggle">Ohne geplanten Kontrolltermin ansehen</button>`); $("#ktToggle").addEventListener("click",e=>{ KT=KT?"":DEMO.k; renderKontrolle(); e.target.textContent=KT?"Ohne geplanten Kontrolltermin ansehen":"Mit geplantem Kontrolltermin ansehen"; }); }
+
+// Schritt 1: frühere Beschwerden aus dem Fitting
+$("#bIntro").textContent=ALT.length?"Das haben Sie uns vor dem Fitting genannt. Wie hat es sich seitdem entwickelt?":"";
+function renderAlt(){
+  $("#blist").innerHTML=ALT.length?ALT.map((b,i)=>{ const a=alt[i], weg=a.verlauf==="weg"; return `<div class="card bcard"><div class="bh"><h3>${esc(b.r)}${b.s?` <small>(${esc(b.s)})</small>`:""}</h3>${b.p!=null?`<span class="vorher">vorher ${esc(b.p)}/10</span>`:""}</div>${b.x?`<span class="hint">„${esc(b.x)}“</span>`:""}
+    <span class="q">Wie ist es heute?</span><div class="opts sm">${VERLAUF.map(([v,l,s],j)=>`<label class="opt"><input type="radio" name="verlauf_${i}" value="${v}" data-i="${i}" data-k="verlauf"${a.verlauf===v?" checked":""}><div><b>${esc(l)}</b>${s?`<small>${esc(s)}</small>`:""}</div></label>`).join("")}</div>
+    ${weg?"":`<div><label for="as_${i}">Wie stark heute? 0 = gar nicht, 10 = kaum auszuhalten</label><div class="range"><input type="range" min="0" max="10" step="1" id="as_${i}" data-i="${i}" data-k="schmerz" value="${a.schmerz??(b.p??3)}"><output>${a.schmerz??"–"}</output></div><div class="scale"><span>0</span><span>5</span><span>10</span></div></div>
+    <div class="f"><label for="at_${i}">Wann tritt es noch auf?</label><input id="at_${i}" data-i="${i}" data-k="text" value="${esc(a.text)}" placeholder="z. B. erst nach 2 Stunden, nur am Berg"></div>`}</div>`; }).join("")
+    :`<div class="card"><span class="q">Vor dem Fitting hatten Sie uns keine Beschwerden genannt.</span><span class="hint">Super, dann geht es direkt weiter mit der Frage nach neuen Beschwerden.</span></div>`;
+}
+$("#blist").addEventListener("input",e=>{ const el=e.target, i=el.dataset.i; if(i==null) return; const a=alt[+i]; if(el.dataset.k==="schmerz"){ a.schmerz=Number(el.value); el.nextElementSibling.textContent=el.value; } else if(el.dataset.k==="text") a.text=el.value; save(); });
+$("#blist").addEventListener("change",e=>{ const el=e.target; if(el.dataset.k!=="verlauf") return; const a=alt[+el.dataset.i]; a.verlauf=el.value; const bp=ALT[+el.dataset.i].p; if(el.value==="weg") a.schmerz=0; else if(a.schmerz==null||a.schmerz===0) a.schmerz=bp??3; renderAlt(); save(); });
+
+function renderPains(){
+  const sel=[...form.querySelectorAll('[name=region]:checked')].map(i=>i.value);
+  Object.keys(pains).forEach(k=>{ if(!sel.includes(k)) delete pains[k]; });
+  sel.forEach(r=>{ pains[r]=pains[r]||{seite:"",schmerz:3,beschreibung:""}; });
+  $("#painlist").innerHTML=sel.map((r,i)=>{ const p=pains[r]; return `<div class="pain" data-r="${esc(r)}"><h3>${esc(r)}</h3>
+    <div class="chips">${["links","rechts","beide"].map(s=>`<label class="chip"><input type="radio" name="seite_${i}" value="${s}" data-pk="seite"${p.seite===s?" checked":""}><span>${s}</span></label>`).join("")}</div>
+    <div><label for="schmerz_${i}">Wie stark? 0 = gar nicht, 10 = kaum auszuhalten</label><div class="range"><input type="range" min="0" max="10" step="1" id="schmerz_${i}" data-pk="schmerz" value="${p.schmerz}"><output>${p.schmerz}</output></div><div class="scale"><span>0</span><span>5</span><span>10</span></div></div>
+    <div class="f"><label for="besch_${i}">Wann und wie?</label><input id="besch_${i}" data-pk="beschreibung" value="${esc(p.beschreibung)}" placeholder="z. B. nach 1 Stunde, am Berg, stechend"></div></div>`; }).join("");
+}
+$("#painlist").addEventListener("input",e=>{ const el=e.target, box=el.closest(".pain"); if(!box||!el.dataset.pk) return; const p=pains[box.dataset.r]; p[el.dataset.pk]=el.dataset.pk==="schmerz"?Number(el.value):el.value; if(el.type==="range") el.nextElementSibling.textContent=el.value; save(); });
+
+function val(n){ const el=form.elements[n]; if(!el) return ""; if(el instanceof RadioNodeList){ const c=[...el].find(x=>x.checked); return c?c.value:""; } return el.value.trim(); }
+const lab=(list,v)=>(list.find(x=>x[0]===v)||[,v])[1];
+
+function collect(){
+  return {format:"bikefitting-feedback",version:1,id:curId,ausgefuellt:new Date().toISOString(),termin_id:TERMIN_ID,
+    kunde:{vorname:D.v||"",nachname:D.n||""},fitting_datum:D.d||"",kontrolltermin_geplant:KT,
+    beschwerden_vorher:ALT.map((b,i)=>({koerperregion:b.r,seite:b.s,schmerz_vorher:b.p,verlauf:alt[i].verlauf,schmerz_heute:alt[i].verlauf==="weg"?0:alt[i].schmerz,beschreibung:alt[i].text})),
+    neue_beschwerden:val("neu")==="Ja"?Object.entries(pains).map(([r,p])=>({koerperregion:r,seite:p.seite||"",schmerz:num(p.schmerz),beschreibung:p.beschreibung||""})):[],
+    gefuehl:{gesamt:val("gesamt"),...Object.fromEntries(GEFUEHL.map(([k])=>[k,val("g_"+k)])),ausfahrten:val("ausfahrten"),laengste_std:num(val("laengste")),selbst_veraendert:val("selbst")==="Ja"?(val("selbst_text")||"ja"):val("selbst")==="Nein"?"nein":"",text:val("gefuehl_text")},
+    fitting:{...Object.fromEntries(FITTING.map(([k])=>[k,num(val("f_"+k))])),weiterempfehlen:val("empfehlen"),gut:val("fitting_gut"),besser:val("fitting_besser"),kontrolltermin:val("kontrolle")},
+    einwilligung:$("#einwilligung").checked};
+}
+function summary(d){
+  const V=Object.fromEntries(VERLAUF.map(x=>[x[0],x[1]]));
+  return [["Fitting",dDE(d.fitting_datum)],
+    ["Frühere Beschwerden",d.beschwerden_vorher.map(b=>`${b.koerperregion}${b.seite?" ("+b.seite+")":""}: ${V[b.verlauf]||"keine Angabe"}${b.schmerz_heute!=null&&b.verlauf!=="weg"?", heute "+b.schmerz_heute+"/10 (vorher "+(b.schmerz_vorher??"–")+"/10)":""}${b.beschreibung?", "+b.beschreibung:""}`).join("; ")||"keine genannt"],
+    ["Neue Beschwerden",d.neue_beschwerden.map(b=>`${b.koerperregion}${b.seite?" ("+b.seite+")":""} ${b.schmerz}/10${b.beschreibung?", "+b.beschreibung:""}`).join("; ")||(val("neu")==="Nein"?"keine":"")],
+    ["Gefühl insgesamt",lab(GESAMT,d.gefuehl.gesamt)],
+    ["Im Einzelnen",GEFUEHL.filter(([k])=>d.gefuehl[k]).map(([k,l])=>`${l}: ${d.gefuehl[k]}`).join(", ")],
+    ["Gefahren",[d.gefuehl.ausfahrten,d.gefuehl.laengste_std!=null&&"längste Fahrt "+String(d.gefuehl.laengste_std).replace(".",",")+" Std."].filter(Boolean).join(", ")],
+    ["Selbst verändert",d.gefuehl.selbst_veraendert],["Fahrgefühl",d.gefuehl.text],
+    ["Bewertung Fitting",FITTING.filter(([k])=>d.fitting[k]!=null).map(([k,l])=>`${l} ${d.fitting[k]}/5`).join(", ")],
+    ["Weiterempfehlen",d.fitting.weiterempfehlen],["Gefallen",d.fitting.gut],["Verbessern",d.fitting.besser],
+    ["Kontrolltermin",KT?"geplant am "+dDE(KT):{ja:"Ja, bitte melden",nein:"Nein, im Moment passt alles"}[d.fitting.kontrolltermin]||""]];
+}
+function renderSummary(){ $("#summary").innerHTML=summary(collect()).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${b?esc(b):'<span class="hint">–</span>'}</dd>`).join(""); }
+
+function show(n){
+  step=Math.max(0,Math.min(STEPS.length-1,n));
+  form.querySelectorAll("section").forEach(s=>s.hidden=Number(s.dataset.step)!==step);
+  $("#steps").querySelectorAll("button").forEach((b,i)=>{ b.removeAttribute("aria-current"); if(i===step) b.setAttribute("aria-current","step"); b.classList.toggle("done",i<step); });
+  $("#prev").style.visibility=step?"visible":"hidden";
+  $("#next").hidden=step===STEPS.length-1;
+  if(step===STEPS.length-1) renderSummary();
+  window.scrollTo(0,0); save();
+}
+function check1(){ const ok=!!val("neu"); $("#err1").hidden=ok; if(!ok) show(1); return ok; }
+function check2(){ const ok=!!val("gesamt"); $("#err2").hidden=ok; if(!ok) show(2); return ok; }
+$("#next").addEventListener("click",()=>{ if(step===1&&!check1()) return; if(step===2&&!check2()) return; show(step+1); });
+$("#prev").addEventListener("click",()=>show(step-1));
+$("#steps").addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(b) show(Number(b.dataset.go)); });
+form.addEventListener("submit",e=>e.preventDefault());
+form.addEventListener("change",e=>{ const n=e.target.name; if(n==="region") renderPains(); if(n==="neu"){ $("#neuBox").hidden=val("neu")!=="Ja"; $("#err1").hidden=true; } if(n==="selbst") $("#selbstBox").hidden=val("selbst")!=="Ja"; if(n==="gesamt") $("#err2").hidden=true; save(); });
+form.addEventListener("input",()=>save());
+
+let curId="", sent=false, sending=false;
+function b64(s){ const b=new TextEncoder().encode(s); let bin=""; b.forEach(x=>bin+=String.fromCharCode(x)); return btoa(bin); }
+function done(){ sent=true; try{ localStorage.removeItem(KEY); }catch(e){} form.hidden=true; $(".bar").hidden=true; $("#steps").hidden=true; $("#sending").hidden=true; $("#thanks").hidden=false;
+  if(collect().fitting.kontrolltermin==="ja") $("#thanksText").textContent="Wir melden uns per Mail mit einem Vorschlag für Ihren Kontrolltermin."; window.scrollTo(0,0); }
+$("#make").addEventListener("click",async()=>{
+  if(sending||sent) return; if(!check1()||!check2()) return;
+  const err=$("#err"); if(!$("#einwilligung").checked){ err.textContent="Bitte bestätigen Sie die Einwilligung, sonst dürfen wir Ihre Angaben nicht speichern."; err.hidden=false; return; } err.hidden=true;
+  if(!curId) curId="fb"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  const d=collect(), name=`${d.kunde.vorname} ${d.kunde.nachname}`.trim()||"Kunde";
+  const text=`Feedback Bikefitting: ${name}\n\n`+summary(d).filter(r=>r[1]).map(([a,b])=>`${a}: ${b}`).join("\n")+`\n\nDaten für die App (bitte nicht verändern):\n${START}\n${b64(JSON.stringify(d)).replace(/(.{76})/g,"$1\n")}\n${END}\n`;
+  $("#out").value=text;
+  $("#mail").href=`mailto:${encodeURIComponent(EMPFAENGER)}?subject=${encodeURIComponent("Feedback Bikefitting: "+name)}&body=${encodeURIComponent(text)}`;
+  if(VORSCHAU||!ENDPOINT){ $("#sendtitle").textContent="Vorschau: Es wurde nichts gesendet. So kämen Ihre Antworten bei uns an:"; $("#sendbox").hidden=false; $("#sendbox").scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  sending=true; const btn=$("#make"); btn.disabled=true; btn.textContent="Wird gesendet …"; $("#sending").hidden=false;
+  const body=new URLSearchParams(); body.set("entry.245792263",text); body.set("entry.1494080504",name); body.set("entry.1886622453",""); body.set("entry.1506898981",TERMIN_ID);
+  const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),30000);
+  try{ await fetch(ENDPOINT,{method:"POST",mode:"no-cors",body,signal:ctl.signal,credentials:"omit"}); clearTimeout(to); done(); }
+  catch(e){ clearTimeout(to); btn.disabled=false; btn.textContent="Erneut senden"; $("#sending").hidden=true; $("#sendbox").hidden=false; }
+  sending=false;
+});
+$("#copy").addEventListener("click",async()=>{ const t=$("#out"); let ok=false; try{ await navigator.clipboard.writeText(t.value); ok=true; }catch(e){ try{ t.select(); ok=document.execCommand("copy"); }catch(e2){} } $("#copyok").textContent=ok?"Kopiert.":"Bitte den Text unten markieren und kopieren."; });
+
+// Entwurf auf diesem Gerät merken (je Termin)
+const KEY="bff_draft_"+(TERMIN_ID||"vorschau");
+function save(){ if(sent) return; try{ const o={step,alt,pains,f:{}}; [...form.elements].forEach(el=>{ if(!el.name||el.id==="out"||el.closest("#blist")) return; if(el.type==="checkbox"||el.type==="radio"){ if(el.checked) (o.f[el.name]=o.f[el.name]||[]).push(el.value); } else o.f[el.name]=el.value; }); localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
+function load(){ try{ const o=JSON.parse(localStorage.getItem(KEY)||"null"); if(!o) return 0; [...form.elements].forEach(el=>{ if(!el.name||!(el.name in o.f)) return; const v=o.f[el.name]; if(el.type==="checkbox"||el.type==="radio") el.checked=Array.isArray(v)&&v.includes(el.value); else el.value=v; }); if(Array.isArray(o.alt)&&o.alt.length===alt.length) alt=o.alt; pains=o.pains||{}; renderPains(); $("#neuBox").hidden=val("neu")!=="Ja"; $("#selbstBox").hidden=val("selbst")!=="Ja"; return o.step||0; }catch(e){ return 0; } }
+const s0=load(); renderAlt(); show(s0);
+}
+</script>
+</body>
+</html>
